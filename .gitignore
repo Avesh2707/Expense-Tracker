@@ -9,7 +9,8 @@ backend/node_modules/
 # =========================
 frontend/dist/
 backend/dist/
-
+backend/income_data.xlsx
+backend/*.xlsx
 # =========================
 # Environment variables
 # =========================
