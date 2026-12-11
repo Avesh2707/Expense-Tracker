@@ -101,7 +101,7 @@ Expense-Tracker/
 
 ## Prerequisites
 
-- **Node.js** (v20+ LTS recommended) and **npm**
+- **Node.js** (v20.13+ LTS required for native `--watch` mode) and **npm**
 - **MongoDB** (local MongoDB Community Server or MongoDB Atlas URI)
 
 ## Installation Instructions
