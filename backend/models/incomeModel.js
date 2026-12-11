@@ -1,36 +1,61 @@
 import mongoose from "mongoose";
 
-const incomeSchema = new mongoose.Schema({
-    description : {
-    type : String,
-    required : true
-  },
-  amount : {
-    type : Number,
-    required : true
-  },
-  category: {
-    type: String,
-    required : true,
-  },
-  date: {
-    type: Date,
-    required : true
-  },
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "user",
-    required: true,
-  }, //for a particular user
-  type: {
-    type: String,
-    default: "income",  
-  }
-},
+const incomeSchema = new mongoose.Schema(
   {
-    timestamps: true
-  
-});
+    title: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    amount: {
+      type: Number,
+      required: true,
+      min: [0.01, "Amount must be greater than 0"],
+    },
+    category: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    date: {
+      type: Date,
+      required: true,
+    },
+    notes: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    type: {
+      type: String,
+      default: "income",
+    },
+    requestId: {
+      type: String,
+      default: null,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-const incomeModel = mongoose.model.income || mongoose.model("income", incomeSchema);
+incomeSchema.index({ userId: 1, date: -1 });
+incomeSchema.index(
+  { userId: 1, requestId: 1 },
+  { unique: true, partialFilterExpression: { requestId: { $type: "string" } } }
+);
+
+const incomeModel =
+  mongoose.models.income || mongoose.model("income", incomeSchema);
 export default incomeModel;
